@@ -26,15 +26,19 @@
     "node": ">=12"
   },
   "scripts": {
+    "bundle": "esbuild js/entry.js --bundle --format=iife --minify --outfile=src/wavedrom.bundle.js",
     "test": "for f in test/src/*.js; do ./wavedrom-cli.js -i $f -s test/res/$(basename ${f} .${f##*.}).svg -p test/res/$(basename ${f} .${f##*.}).png; done",
     "test-win": "for /F %f in ('dir /b test\\src\\*.js') do node wavedrom-cli.js -i test/src/%f -s test/res/%~nf.svg -p test/res/%~nf.png"
   },
   "dependencies": {
     "fs-extra": "^11.2.0",
     "json5": "^2.2.3",
-    "onml": "^2.1.0",
+    "onml": "^2.5.0",
     "svg2img": "^1.0.0-beta.2",
-    "wavedrom": "^3.5.0",
+    "wavedrom": "^3.11.1",
     "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
