@@ -1,6 +1,6 @@
 .{
     .name = .wavedrom_cli,
-    .version = "4.0.0-dev",
+    .version = "3.11.1",
     .fingerprint = 0xc4712032b97865e9,
     .minimum_zig_version = "0.17.1",
     .dependencies = .{

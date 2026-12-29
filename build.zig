@@ -3,7 +3,7 @@ const std = @import("std");
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
-    const version = b.option([]const u8, "version", "CLI version string") orelse "4.0.0-dev";
+    const version = b.option([]const u8, "version", "CLI version string") orelse "3.11.1";
 
     const options = b.addOptions();
     options.addOption([]const u8, "version", version);

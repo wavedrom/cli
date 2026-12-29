@@ -1,6 +1,6 @@
 {
   "name": "wavedrom-cli",
-  "version": "3.2.0",
+  "version": "3.11.1",
   "description": "WaveDrom command-line interface (CLI)",
   "author": "Aliaksei Chapyzhenka",
   "license": "MIT",
