@@ -1,6 +1,6 @@
 # WaveDrom CLI (Native)
 
-status: m3-done
+status: m4-release-ready
 
 ## Constraints & Preferences
 
@@ -137,7 +137,8 @@ Default: if neither `-s` nor `-p` is set, print SVG to stdout.
    * `zig build test` unit + integration tests (color parsing, SVG render, `module.exports`, timeout, PNG magic bytes)
    * `.github/workflows/native.yml` testing Linux/macOS/Windows + cross-compiling all 6 targets (`x86_64`/`aarch64` × `linux-musl`/`macos`/`windows-gnu`) — all 6 verified locally
 4. **Release & Packaging**
-   * GitHub Releases + optional npm binary wrapper
+   * ✅ GitHub Releases workflow (`.github/workflows/release.yml`): triggered on `v*` tag or manual dispatch, runs `zig build test`, builds 6 targets (`x86_64`/`aarch64` × `linux`/`macos`/`windows`) with `-Dversion`, packages `.tar.gz`/`.zip` + `SHA256SUMS.txt`, publishes via `softprops/action-gh-release@v2`
+   * [ ] Optional npm binary wrapper + README install instructions
 
 ## Findings
 

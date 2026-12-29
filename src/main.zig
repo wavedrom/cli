@@ -1,5 +1,6 @@
 const std = @import("std");
 const Io = std.Io;
+const build_options = @import("build_options");
 
 const WdVm = opaque {};
 
@@ -12,7 +13,7 @@ extern fn wd_free(ptr: ?*anyopaque) void;
 extern fn wd_svg_add_font(family: [*:0]const u8, bold: c_int, italic: c_int, data: [*]const u8, len: usize) c_int;
 extern fn wd_svg_to_png(svg: [*]const u8, svg_len: usize, scale: f32, bg_rgba: u32, out_len: *usize, err_out: *?[*:0]u8) ?[*]u8;
 
-const version = "4.0.0-dev";
+const version = build_options.version;
 const bundle_js = @embedFile("wavedrom.bundle.js");
 const sans_font = @embedFile("fonts/LiberationSans-Regular.ttf");
 

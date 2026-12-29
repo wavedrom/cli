@@ -3,6 +3,10 @@ const std = @import("std");
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    const version = b.option([]const u8, "version", "CLI version string") orelse "4.0.0-dev";
+
+    const options = b.addOptions();
+    options.addOption([]const u8, "version", version);
 
     const qjs_dep = b.dependency("quickjs_ng", .{});
     const lunasvg_dep = b.dependency("lunasvg", .{});
@@ -42,6 +46,9 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
         .link_libc = true,
         .link_libcpp = true,
+        .imports = &.{
+            .{ .name = "build_options", .module = options.createModule() },
+        },
     });
 
     exe_mod.addIncludePath(qjs_dep.path(""));
